@@ -93,7 +93,7 @@ const [toVideo, toImage] = medias, out = () => $('output').textContent;
  assert($('choices').children[1].children[0].textContent.startsWith('★ AI 最推薦')); assert($('why').textContent.includes('第二案最清楚'));
  assert(out().includes('貼文圖片製作需求單')); assert(out().includes('貼文 4:5｜1080×1350')); assert(out().includes('直式四五版面2')); assert(!out().includes('限動九十六版面'));
  assert(out().includes('https://example.com/image-folder')); assert(out().includes('brand-record')); assert(out().includes('「測試品牌甲」'));
- assert(!/MP4|分鏡|旁白|配樂|剪輯|影片|貼文圖片要求/.test(out()), '圖片交接不可混入影片欄位');
+ assert(!/MP4|分鏡|旁白|配樂|剪輯|影片|貼文圖片要求/.test(out()), '圖片交接不可混入影片欄位');assert(!out().includes('Tone.js'), '圖片交接不可混入 Tone.js');
  pass('image mode: own blank draft, shared brand library, portrait default, no video-only content.');
 
  $('size').value = 'story'; $('size').listeners.input();
