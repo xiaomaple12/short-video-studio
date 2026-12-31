@@ -30,7 +30,7 @@ const deliver = () => out().split('\n').find(l => l.startsWith('交件：'));
 
 (async () => {
  $('title').value = '假案例'; $('facts').value = '虛構文案'; await $('analyze').click();
- assert(/<select id="postcount"[^>]*disabled>/.test(html)); assert(html.includes('<option value="2" selected>'));
+ assert(!/<button[^>]*data-media=/.test(html), "頁面不應顯示獨立製作模式入口"); assert(!/<div class="mediaBar"/.test(html)); assert(/<select id="postcount"[^>]*disabled>/.test(html)); assert(html.includes('<option value="2" selected>'));
  assert.equal((html.match(/<option value="[1-5]"[^>]*>[1-5] 張/g) || []).length, 5);
  assert($('postcount').disabled); assert.equal(rule().length, 0);
  set('postcount', '5'); assert.equal(rule().length, 0); assert(!out().includes('貼文圖片（1080×1350）')); assert(deliver().includes('貼文文案') && deliver().includes('限時動態圖片'));
