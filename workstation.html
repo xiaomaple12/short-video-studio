@@ -7,7 +7,7 @@
 body.light{color-scheme:light;--bg:#f4f6f9;--panel:#fbfcfe;--edge:#dbe1ea;--muted:#5d6c7f;--accent:#467722;--text:#162236}body.light header,body.light .flow span,body.light .checks label{background:#e7edf4}body.light .pill{color:#31571b;border-color:#9cae8d}body.light label{color:#24354a}body.light input,body.light textarea,body.light select,body.light pre,body.light .story li{background:#f7f9fc;color:#192c42}body.light button{background:#edf1f7;color:#22334c}body.light .primary,body.light button[aria-pressed=true]{background:#c1e78a;color:#203618}body.light .notice{color:#284524}body.light .story p,body.light .tabular{color:#53657a}body.light .shot{background:#d5e2f1;color:#314c65}body.light header div[style]{color:#366323!important}.photoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.photoGrid figure{margin:0}.photoGrid img{width:100%;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--edge)}.photoGrid figcaption{font-size:12px;color:var(--muted)}.story .shot img{width:100%;height:82px;object-fit:cover;border-radius:7px}.shot img{max-width:100%}.refList a{color:var(--accent);display:block;margin:5px 0;overflow-wrap:anywhere}details{margin-top:14px;border:1px solid var(--edge);border-radius:9px;padding:10px}summary{cursor:pointer;color:var(--muted)}.recommend{margin:12px 0;font-size:15px;color:var(--accent)}.assetSummary{padding:10px;border:1px solid var(--edge);border-radius:9px;margin-top:8px}.assetSummary p{margin:5px 0;font-size:14px}@media(max-width:600px){.photoGrid img{height:84px}}.brandRow{display:grid;gap:8px;padding:12px;border:1px solid var(--edge);border-radius:10px;margin:10px 0}.brandRow label{margin:0}.brandRow .row{justify-content:space-between}.soundBox{margin:15px 0 0;padding:12px;background:#152030;border-radius:10px}.soundBox h3{font-size:16px;margin:0 0 6px}.soundBox p{margin:0;white-space:pre-wrap}body.light .soundBox{background:#edf2f7}body.light .notice{color:#355326}.choice{min-height:132px}@media (min-width:781px){.choices{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}/* Keep rounded regular text; use a real bold face for emphasis. */ h1,h2,h3,h4,h5,h6,strong,b,label,button.primary,button[aria-pressed=true]{font-family:"StudioSans","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Heiti TC",system-ui,sans-serif}
 .imageOnly{display:none!important}body.imageMode .imageOnly{display:revert!important}body.imageMode .videoOnly{display:none!important}body.imageMode select.imageOnly{display:block!important}.mediaBar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.postRow{display:flex;gap:8px;align-items:stretch}.postRow label{flex:1;min-width:0}.postRow input{flex:none}.postRow select{width:auto;flex:none}.postRow select:disabled{opacity:.45;cursor:not-allowed}
 </style><body class="light">
-<header><div><div style="color:var(--accent);font-size:14px;letter-spacing:.05em">CREATIVE STUDIO</div><h1>短影音創意工作台</h1><small>從素材到故事，產生剪輯或圖片製作提示詞；本工具不直接剪片或產圖。</small></div><div class="row"><span class="pill">通用版 v0.3.1</span><button id="theme" type="button" aria-pressed="true">切換暗色</button></div></header>
+<header><div><div style="color:var(--accent);font-size:14px;letter-spacing:.05em">CREATIVE STUDIO</div><h1>短影音創意工作台</h1><small>從素材到故事，產生剪輯或圖片製作提示詞；本工具不直接剪片或產圖。</small></div><div class="row"><span class="pill">通用版 v0.3.2</span><button id="theme" type="button" aria-pressed="true">切換暗色</button></div></header>
 <main><div class="mediaBar" role="group" aria-label="製作類型"><button type="button" data-media="video" aria-pressed="true">影片</button><button type="button" data-media="image" aria-pressed="false">貼文圖片</button><small>兩種需求草稿分開保留；品牌素材庫共用。</small></div><div class="flow"><span>01 素材需求</span><span>02 網路研究</span><span>03 創意提案</span><span>04 交件</span></div>
 <div class="grid"><div>
 <section class="panel"><h2>01　<span class="videoOnly">建立影片需求</span><span class="imageOnly">建立圖片需求</span></h2><p class="muted">只填基本需求，其餘讓 AI 負責。填完基本需求後按開始分析，交由 AI 研究。</p><div class="row" id="cases"><button data-case="record" aria-pressed="true">生活與工作紀錄</button><button data-case="product" aria-pressed="false">商品與品牌行銷</button></div>
@@ -17,7 +17,7 @@ body.light{color-scheme:light;--bg:#f4f6f9;--panel:#fbfcfe;--edge:#dbe1ea;--mute
 <label for="voice" class="videoOnly">旁白錄音／語氣（選填；無錄音可留空）</label><textarea id="voice" class="videoOnly"></textarea>
 <label for="format" class="videoOnly">影片格式</label><select id="format" class="videoOnly"><option>直式 9:16｜20–30 秒</option><option>直式 9:16｜30–45 秒</option><option>橫式 16:9｜30–45 秒</option></select>
 <label for="size" class="imageOnly">圖片輸出規格</label><select id="size" class="imageOnly"><option value="portrait">貼文 4:5｜1080×1350（預設）</option><option value="story">限動 9:16｜1080×1920</option><option value="both">兩者都要（各自排版）</option></select><label for="engine">分析 AI</label><select id="engine"><option value="codex">GPT（Codex 預設模型）Medium</option></select><p class="muted" id="engineNote" style="margin:6px 0 0"></p>
-<div class="row" style="margin-top:16px"><button class="primary" id="analyze" type="button">開始分析</button><small id="analysisStatus" role="status">尚未開始</small></div><p class="muted" style="margin-top:10px">由本機研究服務用所選 AI 的既有登入研究公開來源，通常需要數分鐘。</p><p class="muted videoOnly">若本次搜尋到可合法讀取的公開無聲影片（目前只支援 CDC 官方標示 Public Domain 者），且這台電腦有可用的 ffmpeg，會暫時下載抽 8 格，用同一個 AI 再分析一次（最多多用 1 次訂閱額度）；否則只依搜尋摘要，並會標明。</p></section>
+<div class="row" style="margin-top:16px"><button class="primary" id="analyze" type="button">開始分析</button><small id="analysisStatus" role="status">尚未開始</small><button id="notify" type="button">開啟完成通知</button><small id="notifyStatus" role="status"></small></div><p class="muted" style="margin-top:10px">由本機研究服務用所選 AI 的既有登入研究公開來源，通常需要數分鐘。</p><p class="muted videoOnly">若本次搜尋到可合法讀取的公開無聲影片（目前只支援 CDC 官方標示 Public Domain 者），且這台電腦有可用的 ffmpeg，會暫時下載抽 8 格，用同一個 AI 再分析一次（最多多用 1 次訂閱額度）；否則只依搜尋摘要，並會標明。</p></section>
 <section class="panel"><h2>品牌素材庫</h2><p class="muted">選類型、貼連結，可加多筆。素材由兩種用途各自保存，AI 依故事需要選用，不強制套版。</p><label for="brandName">品牌／單位名稱（選填）</label><input id="brandName" maxlength="80"><label for="brandInfo">識別方式或公開聯絡資訊（選填）</label><textarea id="brandInfo" maxlength="300" placeholder="例如：標誌放片尾、官方網站；只填可公開的資訊。"></textarea><div id="brandRows"></div><div class="row" style="margin-top:10px"><button type="button" id="addBrand">＋ 新增素材</button><small id="brandStatus" role="status">本機瀏覽器保存</small></div></section><section class="panel"><h2>創意原則</h2><p class="notice videoOnly">不是每次用相同片頭。先挑敘事，再決定節奏、畫面、字幕與旁白。</p><p class="notice imageOnly">一張圖只講一件事。先挑訊息，再決定構圖、文字層級與色彩。</p><small>只使用已確認素材及事實；簽名、私人電話等不必要個資應裁掉或遮蔽，不虛構人物說法、商品特性或改善效果。不自動發布。</small></section>
 </div><div>
 <section class="panel"><h2>02　網路風格研究</h2><p class="muted videoOnly">先依這次素材與目的研究公開短片，適合的風格有幾個就列幾個，不限制三種。不複製其他創作者的素材、音樂或獨特表達。</p><p class="muted imageOnly">依素材與目的研究公開的設計作品，至少提出三個創意方向。不複製他人的圖像、版面或文案。</p>
@@ -33,6 +33,27 @@ let mode='record',style=0;const $=id=>document.getElementById(id);
 let analyzed=false,needsResearch=false,livePlan=null;
 let media='video';const jobs={video:{seq:0,pending:null,busy:false},image:{seq:0,pending:null,busy:false}},drafts={};
 function stopJob(m){const j=jobs[m];j.seq++;j.pending?.abort();j.busy=false}
+// 通知僅顯示通用狀態，不含案件名稱、個資或素材；由使用者在按鈕授權。
+const pageTitle='短影音創意工作台';
+const notificationApi=()=>typeof Notification==='function'?Notification:null;
+function notificationState(){
+ const b=$('notify'),status=$('notifyStatus'),api=notificationApi();if(!b||!status)return;
+ b.disabled=!api||api.permission==='granted'||api.permission==='denied';
+ b.textContent=api?.permission==='granted'?'完成通知已開啟':'開啟完成通知';
+ status.textContent=!api?'此瀏覽器不支援桌面通知；仍有頁籤提示。':api.permission==='denied'?'通知已封鎖，可在瀏覽器網站權限開啟；仍有頁籤提示。':'';
+}
+if($('notify'))$('notify').onclick=async()=>{try{const api=notificationApi();if(api?.permission==='default')await api.requestPermission()}catch{}notificationState()};
+function clearCompletionTitle(){if(!document.hidden)document.title=pageTitle}
+document.addEventListener?.('visibilitychange',clearCompletionTitle);
+if(typeof window!=='undefined')window.addEventListener('focus',clearCompletionTitle);
+function researchComplete(owner){
+ const label=owner==='image'?'圖片':'影片';
+ const background=document.hidden||typeof document.hasFocus==='function'&&!document.hasFocus();
+ if(background)document.title='✓ '+label+'分析完成｜'+pageTitle;
+ const api=notificationApi();if(!background||api?.permission!=='granted')return;
+ try{const note=new api(label+' AI 分析完成',{body:'回到工作台查看研究結果與創意方向。'});note.onclick=()=>{if(typeof window!=='undefined')window.focus();note.close()}}catch{}
+}
+notificationState();
 const SIZES={portrait:['貼文 4:5｜1080×1350'],story:['限動 9:16｜1080×1920'],both:['貼文 4:5｜1080×1350','限動 9:16｜1080×1920']};
 const sizeKey=()=>SIZES[$('size').value]?$('size').value:'portrait';
 // 影片交接的貼文圖片張數：只接受 1～5，缺值或非法值一律 2。
@@ -72,6 +93,7 @@ async function analyzeLive(){
   if(seq!==job.seq)return;
   if(owner==='image'&&parsed.media!=='image')throw Error('研究服務版本較舊，請關閉黑色視窗後重新啟動工作台');
   settle(owner,{livePlan:parsed,style:parsed.recommended,analyzed:true,needsResearch:false,researchNotes:parsed.notes,analysisStatus:'AI 研究已回傳（'+parsed.engine+'）'+(parsed.frameStatus==='analyzed'?'｜已分析實際抽格':parsed.frameStatus==='summary'?'｜僅有摘要':'')});
+   researchComplete(owner);
  }catch(e){if(seq===job.seq)settle(owner,{livePlan:null,style:0,analyzed:false,needsResearch:true,analysisStatus:'研究未完成；可稍後重試',researchNotes:'AI 研究未完成：'+(location.protocol==='file:'?'請改用「啟動工作台.cmd」開啟，直接開 HTML 檔無法分析':e.message)+'。沒有可用的新研究，不套用舊案例。'})}
  finally{if(seq===job.seq){job.busy=false;if(media===owner){$('analyze').disabled=false;$('engine').disabled=false}}}
 }
