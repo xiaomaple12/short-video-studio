@@ -102,6 +102,12 @@ function imagePromptFor(brief){
  '全部用台灣繁體中文回答。recommended 是 directions 的索引（從 0 起）。',
  JSON.stringify(brief)].join('\n');
 }
+const DESIGN=[
+ '【設計與敘事原則】',
+ '(1) 先選一個與本案主題相關、用現有可用的實拍素材就能成立的敘事視覺構想。',
+ '(2) 素材確實可行時，才用一條連續的視覺線索銜接鏡頭（例如形狀、方向、圖案或主題、動作匹配）；動態只為說故事服務，不為炫技。素材不足就用單純剪接，不硬套、不捏造本案素材，也不聲稱看過實際沒看過的參考。',
+ '(3) 成品檢查：故事前後連貫；字幕與標題在靜止畫面上位於安全區且清楚可讀；只有實際取得且聽得到的有效音軌，才依實際節拍或語句安排時點，否則不假設音效或節拍。',
+].join('\n');
 function promptFor(brief){
  if(brief.media==='image')return imagePromptFor(brief);
  const role=brief.mode==='record'
@@ -119,6 +125,7 @@ function promptFor(brief){
  role,'提出所有真正值得試且彼此不同的故事方向（不固定數量），各附推薦理由、製作難度，以及符合指定片長的逐段分鏡；不捏造素材畫面。',
  '創意品質判準（短影音第一眼吸引力，不是堆特效）：第一秒就用實際動作、鮮明細節或直接成果讓主題清楚，品牌識別融入畫面而不是先放靜態識別卡；中段換景別、用自然動態和短字幕，避免同一張靜態照片停留過久、深色悲情或過密音效；不虛構、不誇大、不製造恐懼、不操弄觀眾。',
  '剪輯判準：一支影片只傳達一個主要訊息；品牌識別清楚但適度；動態變化要服務敘事、考慮畫面內容與情緒，不求快求多；字幕要可讀，有旁白或說話聲時分鏡註明字幕依實際聲音時間對齊；有配樂時依實際節奏安排剪點，沒聽到的節奏不預設秒點。',
+ DESIGN,
  '你看不到使用者的素材：分鏡寫明需要哪種實拍畫面，缺該畫面時的替代做法也寫在同一段。notes 最後用「下次拍攝建議：」簡短列出遠景、近景、現場實際動作、成果與自然聲音中本題用得上的項目；不要求為目前素材重拍或重剪。',
  '每個方向的 sound 只寫該方向自己的聲音設計，不提其他方向。配樂依故事選擇原創或明確授權的免費配樂，溫暖自然、不過度躁動或悲情；沒有旁白可用現場音和字幕。若適合原創配樂，說明情緒、音色、疏密、開場／中段／收尾的發展與何處要留白；剪輯端以實際畫面和聲音決定節拍與音樂重點，不假定已看過或聽過素材；工作台不會在研究階段渲染配樂。',
  'recommendedReason 用一到三句說明 recommended 那個方向為何比其他方向更值得先做。',
@@ -261,4 +268,4 @@ const providers={
  gemini:{label:'Gemini',async check(){return '本版尚未支援'},async run(){throw new Error('Gemini 尚未啟用。')}}
 };
 async function engines(){return Promise.all(Object.entries(providers).map(async([id,p])=>{const reason=await p.check();return {id,label:p.label,available:!reason,reason}}))}
-module.exports={providers,engines,normalize,briefOf,promptFor,readStream,readCodex,lookup,schemaFor,strict,parseLookStream,parseLookCodex,claudeLookArgs,codexLookArgs,claudeLookInput};
+module.exports={DESIGN,providers,engines,normalize,briefOf,promptFor,readStream,readCodex,lookup,schemaFor,strict,parseLookStream,parseLookCodex,claudeLookArgs,codexLookArgs,claudeLookInput};
