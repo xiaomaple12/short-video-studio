@@ -23,4 +23,14 @@ function app(stored){const els={},$=k=>els[k]||(els[k]=new E());let copied='',re
  console.log('PASS: v1 migration, original backup retained, create/rename, duplicate rejection, delete/cancel, last profile protected, reload and identity isolation.');
  const auto=briefOf({mode:'auto',title:'test',facts:'test',profile:'PRIVATE',brandName:'PRIVATE',assets:'PRIVATE'});assert(!JSON.stringify(auto).includes('PRIVATE'));assert(promptFor(auto).includes('依標題、文案和可用素材自行判斷題材'));assert(promptFor(auto).includes('不做政治說服'));assert(promptFor(briefOf({media:'image',mode:'auto',title:'t',facts:'f'})).includes('自行判斷題材'));
  console.log('PASS: automatic subject selection for every profile, safety constraints remain and user profile metadata stays local.');
+ const c=app({}),f=c.$;
+ f('title').value='長片練習';f('facts').value='虛構工作坊';f('format').value='custom';f('format').listeners.input();assert.equal(f('customFormatWrap').hidden,false);assert(f('customFormat').required);
+ await f('analyze').click();assert(!c.request());assert(f('analysisStatus').textContent.includes('自訂'));
+ f('customFormat').value='橫式 16:9｜1920×1080｜3 分鐘';f('customFormat').listeners.input();await f('analyze').click();await f('copy').onclick();
+ assert.equal(c.request().format,'橫式 16:9｜1920×1080｜3 分鐘');assert(c.copied().includes('格式：橫式 16:9｜1920×1080｜3 分鐘'));assert(c.copied().includes('依故事安排段落與時間範圍'));assert(!c.copied().includes('格式：custom'));
+ f('researchBtn').onclick();assert(f('researchPrompt').textContent.includes('3 分鐘'));
+ f('customFormat').value='橫式 16:9｜5 分鐘';f('customFormat').listeners.input();assert(f('copy').disabled);
+ f('format').value='直式 9:16｜20–30 秒';f('format').listeners.input();assert(f('customFormatWrap').hidden);await f('analyze').click();assert.equal(c.request().format,'直式 9:16｜20–30 秒');
+ assert(promptFor(briefOf({mode:'auto',title:'長片',facts:'test',format:'橫式 16:9｜3 分鐘'})).includes('依總長度分配完整段落'));
+ console.log('PASS: custom format visible only when selected; blank blocked, exact long-format value sent and copied, changes invalidate and preset remains intact.');
 })().catch(e=>{console.error(e);process.exitCode=1});
