@@ -8,7 +8,7 @@ const modes = [...html.matchAll(/data-case="(\w+)"/g)].map(x => x[1]);
 const plan = { notes: '摘要', sources: [], recommended: 0, recommendedReason: '理由', engine: '假 AI', directions: [['方向', '說明', [['▤', '0–20 秒', '開場', '實拍畫面']], '現場聲']] };
 
 (async () => {
- for (const s of ['現有可用的實拍素材', '連續的視覺線索', '素材不足就用單純剪接', '不捏造本案素材', '不聲稱看過', '安全區', '否則不假設音效或節拍']) assert(DESIGN.includes(s), s);
+ for (const s of ['現有可用的實拍素材', '連續的視覺線索', '素材不足就用單純剪接', '不捏造本案素材', '不聲稱看過', '安全區', '否則不假設音效或節拍', '依題材與素材選擇節奏', '不強制切鏡', '不因熱門就套用所有風格']) assert(DESIGN.includes(s), s);
  for (const mode of modes) {
   assert(promptFor(briefOf({ mode, title: 't', facts: 'f' })).includes(DESIGN));
   assert(!promptFor(briefOf({ media: 'image', mode, title: 't', facts: 'f' })).includes('設計與敘事原則'));

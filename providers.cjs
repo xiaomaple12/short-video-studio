@@ -107,6 +107,7 @@ const DESIGN=[
  '(1) 先選一個與本案主題相關、用現有可用的實拍素材就能成立的敘事視覺構想。',
  '(2) 素材確實可行時，才用一條連續的視覺線索銜接鏡頭（例如形狀、方向、圖案或主題、動作匹配）；動態只為說故事服務，不為炫技。素材不足就用單純剪接，不硬套、不捏造本案素材，也不聲稱看過實際沒看過的參考。',
  '(3) 成品檢查：故事前後連貫；字幕與標題在靜止畫面上位於安全區且清楚可讀；只有實際取得且聽得到的有效音軌，才依實際節拍或語句安排時點，否則不假設音效或節拍。',
+ '(4) 依題材與素材選擇節奏：人物對話保留有意思的自然表情、動作與可讀的短字幕，不強制切鏡；生活、旅遊與商品展示可用實際動作、局部細節與全景交替；公共服務或成果紀錄優先直接呈現真實成果或現場細節，按需要交代背景。前3秒先清楚呈現主題，品牌識別不遮擋內容；刪掉無資訊的停頓或重複畫面，但保留理解所需的停留。沒有素材不製造前後對比，不因熱門就套用所有風格。',
 ].join('\n');
 function promptFor(brief){
  if(brief.media==='image')return imagePromptFor(brief);
@@ -244,6 +245,11 @@ const providers={
    const {out}=await runCli(codexExe(),codexLookArgs,prompt,signal,{'sheet.png':sheet,'schema.json':JSON.stringify(strict(schema))});
    return parseLookCodex(out);
   },
+  async lookText(prompt,signal,schema){
+   const args=codexLookArgs.filter(a=>a!=='--image'&&a!=='sheet.png');
+   const {out}=await runCli(codexExe(),args,prompt,signal,{'schema.json':JSON.stringify(strict(schema))});
+   return parseLookCodex(out);
+  },
   // 唯讀沙箱、停用指令執行與連接器，只留網路搜尋。
   async run(brief,signal){
    const {out,code}=await runCli(codexExe(),['exec','--ephemeral','--ignore-user-config','--ignore-rules','--skip-git-repo-check','-s','read-only','--web-search','live','--effort','medium',...CODEX_OFF,'--output-schema','schema.json','--json','-'],promptFor(brief),signal,{'schema.json':JSON.stringify(strict(schemaFor(brief)))});
@@ -258,6 +264,11 @@ const providers={
   },
   async look(prompt,sheet,signal){
    const {out}=await runCli(claudeExe(),claudeLookArgs,claudeLookInput(prompt,sheet),signal);
+   return parseLookStream(out);
+  },
+  async lookText(prompt,signal,schema){
+   const input=JSON.stringify({type:'user',message:{role:'user',content:[{type:'text',text:prompt}]}})+'\n';
+   const {out}=await runCli(claudeExe(),claudeLookArgs,input,signal);
    return parseLookStream(out);
   },
   async run(brief,signal){

@@ -27,7 +27,7 @@ function server(providers=registry.providers,visualDeps={}){
     let result=await engine.run(b,cancel.signal);
     // 影片模式才嘗試抽格。先送出回應表頭並定時送空白（JSON 允許），避免瀏覽器在第二階段等到逾時。
     if(b.media!=='image'&&typeof engine.look==='function'){
-     if(result.frameRef&&!res.destroyed){head(200);res.write(' ');keepAlive=setInterval(()=>res.write(' '),10000)}
+     if((result.frameRef||(typeof engine.lookText==='function'&&require('./youtube-visual.cjs').candidate(result)&&require('./youtube-visual.cjs').helper()))&&!res.destroyed){head(200);res.write(' ');keepAlive=setInterval(()=>res.write(' '),10000)}
      result=await enhance({plan:result,brief:b,engine,signal:cancel.signal,deps:visualDeps});
     }else delete result.frameRef;
     const done={...result,engine:engine.label};
