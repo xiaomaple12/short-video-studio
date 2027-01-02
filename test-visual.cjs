@@ -193,7 +193,7 @@ const alive = setInterval(() => {}, 1000);
   reply = ok; await el('analyze').click();
   assert(el('analysisStatus').textContent.endsWith('已分析實際抽格'));
   const out = el('output').textContent;
-  assert(out.includes('實際抽格來源（只看 8 張靜止畫格') && out.includes(PAGE) && out.includes('研究來源（未觀看影片）') && out.includes('依序換三個實拍場景（借鏡抽格') && out.includes('故事方向：乙方向') && out.includes('抽格顯示固定主體'));
+  assert(out.includes('實際抽格來源（只看 8 張靜止畫格') && out.includes(PAGE) && out.includes('研究來源（觀看狀態見個別標示）') && out.includes('依序換三個實拍場景（借鏡抽格') && out.includes('故事方向：乙方向') && out.includes('抽格顯示固定主體'));
   assert(el('refList').children[0].textContent.startsWith('【已分析實際抽格') && el('refList').children[1].textContent.startsWith('【公開短影音成片｜未觀看】'));
   await el('copy').onclick(); assert.equal(copied, out);
   media[1].click(); assert.equal(el('refList').children.length, 0); media[0].click(); assert.equal(el('output').textContent, out); assert.equal(el('refList').children.length, 2);

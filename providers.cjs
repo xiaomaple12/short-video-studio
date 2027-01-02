@@ -10,7 +10,7 @@ const privateLink=/https?:\/\/(?:[\w-]+\.)*(?:drive\.google\.com|docs\.google\.c
 const clean=(x,n)=>max(x,n).replace(privateLink,'[私人連結已移除]');
 function briefOf(b){
  const media=b?.media??'video';
- if(!b||!['record','product'].includes(b.mode)||!['video','image'].includes(media)||!text(b.title)||!text(b.facts))throw new Error('請提供標題與原始文案。');
+ if(!b||!['record','product','auto'].includes(b.mode)||!['video','image'].includes(media)||!text(b.title)||!text(b.facts))throw new Error('請提供標題與原始文案。');
  // 圖片研究不需要片長與旁白；素材連結兩種模式都不送出。
  if(media==='image')return {media,mode:b.mode,title:clean(b.title,180),facts:clean(b.facts,5000),ref:clean(b.ref,1000)};
  return {mode:b.mode,title:clean(b.title,180),facts:clean(b.facts,5000),ref:clean(b.ref,1000),format:max(b.format,100),voice:clean(b.voice,400)};
@@ -84,7 +84,7 @@ function normalize(r,seen,opened=false,checked=new Map(),media='video'){
  return {...(image?{media}:{}),...(frameRef?{frameRef}:{}),notes:scope+'\n'+status+dropped+'\n\n'+r.notes,sources,recommended:r.recommended,recommendedReason:r.recommendedReason,directions};
 }
 function imagePromptFor(brief){
- const role=brief.mode==='record'
+ const role=brief.mode==='auto'?'依標題、文案和可用素材自行判斷題材及適合之創意方向；公共服務及紀錄僅中立事實，不做政治說服；商品內容只依已確認事實，不誇大、不編造價格、聯絡資訊或品牌，不暴露私人資料；品牌識別只有使用者提供才可使用。':brief.mode==='record'
   ?'本案是生活與工作紀錄：只做中立、以事實為本的紀錄與資訊分享，不做政治宣傳或競選說服，不暴露私人資料。名稱或識別由工作台在交接時加入；圖上文字一律寫「品牌識別（如有提供）」，不要自創名稱或使用○○之類佔位。'
   :'本案是商品與品牌行銷：只依使用者提供的商品事實，不誇大功效，不虛構價格、產地或聯絡方式，不套用任何未提供的機構或品牌識別。';
  return ['你是貼文圖片的創意研究助理。任務是找「實際公開發布過的設計作品」（海報、社群貼文圖、資訊圖卡、品牌視覺）給這張圖借鏡，並提出可執行的版面方向；不是查這件事的知識，也不是找設計教學。',
@@ -111,7 +111,7 @@ const DESIGN=[
 ].join('\n');
 function promptFor(brief){
  if(brief.media==='image')return imagePromptFor(brief);
- const role=brief.mode==='record'
+ const role=brief.mode==='auto'?'依標題、文案和可用素材自行判斷題材及適合之創意方向；公共服務及紀錄僅中立事實，不做政治說服；商品內容只依已確認事實，不誇大、不編造價格、聯絡資訊或品牌，不暴露私人資料；品牌識別只有使用者提供才可使用。':brief.mode==='record'
   ?'本案是生活與工作紀錄：只做中立、以事實為本的紀錄與資訊分享，不做政治宣傳或競選說服，片頭片尾形式彈性，正文不暴露私人資料。名稱或識別由工作台在交接時加入；分鏡與字幕一律寫「品牌識別（如有提供）」，不要自創名稱或使用○○之類佔位。'
   :'本案是商品與品牌行銷：只依使用者提供的商品事實，不誇大功效，不虛構價格、產地或聯絡方式，不套用任何未提供的機構或品牌識別。';
  return ['你是短影音創意研究助理。任務是找「有意思、吸睛、而且實際發布過的短影音成片」給這支影片借鏡；不是查這件事的知識，也不是找剪輯教學。',
